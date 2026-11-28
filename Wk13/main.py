@@ -2,6 +2,14 @@
 from mindmap_leaf import MindMapLeaf
 from mindmap_composite import MindMapComposite
 
+from jinja2 import Environment, FileSystemLoader
+
+def get_mindmap_html(root):
+    env = Environment(loader=FileSystemLoader('.'))
+    template = env.get_template('templates/mindmap.j2')
+    output = template.render(mindmap=root.get_str())
+    return output
+
 def main():
     if __name__ == "__main__":
         # Root of the mindmap
@@ -55,7 +63,23 @@ def main():
         stage_directions.add( MindMapLeaf( "Tense bridge scenes as the crew works together", "plain" ) )
         root.add( stage_directions )
 
-        root.display()
+        daniel_tiger = MindMapComposite( "Daniel Tiger", "square" )
+        phrases = MindMapComposite( "Phrases", "plain" )
+        phrases.add(MindMapLeaf("Grrific", "circle"))
+        phrases.add( MindMapLeaf( "Tiger-tastic", "circle" ) )
+        daniel_tiger.add(phrases)
+        friends = MindMapComposite( "Friends", "plain" )
+        friends.add( MindMapLeaf( "Kitty", "circle" ))
+        friends.add( MindMapLeaf( "Prince Weds", "square" ) )
+        daniel_tiger.add(friends)
+
+
+
+        #root.display()
+        print(root.get_str())
+
+        with open('mindmaps/daniel_tiger.html', 'w') as file:
+            file.write(get_mindmap_html(daniel_tiger))
 
 
 if __name__ == "__main__":
