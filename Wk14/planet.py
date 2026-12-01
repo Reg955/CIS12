@@ -1,42 +1,53 @@
+import turtle
+
 class Planet:
     def __init__(self, name: str, radius: float, mass: float,
                  distance: float, x: float, y: float,
-                 vel_x: float, vel_y: float):
-        self._name = name
-        self._radius = radius
-        self._mass = mass
-        self._distance = distance
-        self._x = x
-        self._y = y
-        self._vel_x = vel_x
-        self._vel_y = vel_y
+                 vel_x: float, vel_y: float, color: str):
+        self.__name = name
+        self.__radius = radius
+        self.__mass = mass
+        self.__distance = distance
+        self.__x = x
+        self.__y = y
+        self.__vel_x = vel_x
+        self.__vel_y = vel_y
+        self.__t = turtle.Turtle()
+        self.__t.color()
+        self.__t.shape("circle")
+        self.__t.penup()
+        self.__t.goto(self.__x, self.__y)
 
     def get_mass(self) -> float:
-        pass
+        return self.__mass
 
     def get_distance(self) -> float:
-        pass
+        return self.__distance
 
     def get_x_pos(self) -> float:
-        pass
+        return self.__x
 
     def get_x_vel(self) -> float:
-        pass
+        return self.__vel_x
 
     def get_y_pos(self) -> float:
-        pass
+        return self.__vel_y
 
     def get_y_vel(self) -> float:
-        pass
+        return self.__vel_y
 
     def set_x_vel(self, new_x_vel: float) -> None:
-        pass
+        return self.__vel_x = new_x_vel
 
     def set_y_vel(self, new_y_vel: float) -> None:
-        pass
+        return self.__vel_y = new_y_vel
 
     def move_to(self, new_x: float, new_y: float) -> None:
-        pass
+        self.__x = new_x
+        self.__y = new_y
 
     def __str__(self) -> str:
-        pass
+        return f"Planet(name={self.__name}, mass={self.__mass}, x={self.__x}, y={self.__y})"
+
+    def __eq__(self, other):
+        return self.__name == other.__name
